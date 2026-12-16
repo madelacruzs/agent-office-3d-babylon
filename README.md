@@ -6,6 +6,39 @@ A local-first, **read-only 3D monitor for agent sessions**, built with Babylon.j
 
 The office does not read your project files or require a particular language, framework, repository host, model or Git repository. Code, research, writing and automation projects can all be represented. A harness must expose events that an adapter can translate; this is **not automatic compatibility with every agent product**.
 
+## AI-first setup
+
+Give this prompt to Copilot CLI or another coding agent with local terminal access. This delegates installation, not agent control:
+
+```text
+Set up https://github.com/madelacruzs/agent-office-3d-babylon locally.
+
+1. Read its README and check Node.js >=22.12, npm and browser/WebGL prerequisites.
+2. Clone into a new directory without overwriting existing work. From the
+   application root, run npm ci, npm run build and npm test.
+   On Windows PowerShell, use npm.cmd.
+3. Start npm start as a persistent local process. Verify GET
+   http://127.0.0.1:4318/api/health returns ok:true and protocolVersion:1.
+   If the port is occupied, report the conflict; do not kill another process.
+4. Open the office and confirm the clearly labeled Demo office renders.
+   Demo mode and passing tests are not proof of a live agent connection.
+5. To monitor my Copilot CLI, ask which hook scope I approve: personal
+   (--scope user) or a specific trusted repository (--scope project --project
+   <absolute path>). Run the documented hooks:install command only after
+   that approval. Preserve existing hooks and respect managed restrictions.
+6. Ask me to restart Copilot CLI and submit my own prompt. Confirm real
+   observations appear under Live agents before claiming live integration.
+   If delivery fails, report it honestly; never substitute demo events.
+7. Report the local URL, install location, selected hook scope and exact
+   removal command. Do not expose the app to the network, print/share
+   .local/bridge.json, commit credentials or launch model work for me.
+
+For another harness, follow the version 1 contract in the README. Do not
+install Copilot hooks or claim automatic compatibility for that harness.
+```
+
+**Agent entry points:** commands in `package.json`; event schema in [`shared/protocol.ts`](shared/protocol.ts); generic transport in [`scripts/bridge-client.mjs`](scripts/bridge-client.mjs); integration and removal steps below. Run commands from the application root, not from the project being monitored. Installation is local to each user; no hosted service or app-specific Microsoft account is required. Copilot CLI itself still needs its own supported sign-in/access.
+
 ## Screenshots
 
 These are actual renders of the app in its explicitly labeled **demo mode**, with simulated agents. They do not demonstrate live connections to any harness.
