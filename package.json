@@ -4,7 +4,7 @@
   "private": true,
   "description": "Local-first, read-only Babylon.js office for agent sessions across projects and harnesses.",
   "license": "MIT",
-  "files": ["LICENSE", "THIRD_PARTY_NOTICES.txt", "README.md", "docs", "index.html", "src", "server", "shared", "scripts", "tests", "tsconfig.json", "tsconfig.server.json", "vite.config.ts"],
+  "files": ["LICENSE", "THIRD_PARTY_NOTICES.txt", "README.md", "CLAUDE.md", "docs", "index.html", "src", "server", "shared", "scripts", "tests", "tsconfig.json", "tsconfig.server.json", "vite.config.ts"],
   "type": "module",
   "engines": { "node": ">=22.12" },
   "scripts": {

@@ -39,6 +39,19 @@ install Copilot hooks or claim automatic compatibility for that harness.
 
 **Agent entry points:** commands in `package.json`; event schema in [`shared/protocol.ts`](shared/protocol.ts); generic transport in [`scripts/bridge-client.mjs`](scripts/bridge-client.mjs); integration and removal steps below. Run commands from the application root, not from the project being monitored. Installation is local to each user; no hosted service or app-specific Microsoft account is required. Copilot CLI itself still needs its own supported sign-in/access.
 
+### Connect with Claude Code
+
+Claude Code can reuse this office without replacing the renderer or server.
+Start with [`CLAUDE.md`](CLAUDE.md) and the
+[Claude Code integration handoff](docs/claude-code-handoff.md), which includes a
+copy-paste implementation prompt, event mapping plan, privacy rules and acceptance
+criteria.
+
+**A native Claude Code adapter is not bundled yet.** The handoff guides its
+implementation; it does not connect a session by itself. Existing
+`hooks:install` / `hooks:remove` commands are Copilot-only. Using Claude as a model
+inside Copilot CLI needs no separate adapter, while standalone Claude Code does.
+
 ## Screenshots
 
 These are actual renders of the app in its explicitly labeled **demo mode**, with simulated agents. They do not demonstrate live connections to any harness.
@@ -67,6 +80,7 @@ These are actual renders of the app in its explicitly labeled **demo mode**, wit
 | --- | --- | --- |
 | GitHub Copilot CLI | Included command-hook adapter and installer | Real adapter executable, HTTP and WebSocket tested with documented fixtures. Live model-backed CLI dispatch has not been verified. |
 | Custom harness / workflow runner | Version 1 events over local authenticated HTTP; included Node sender | Executable-to-bridge-to-WebSocket integration tested with synthetic observations. Supply your own event mapping. |
+| Claude Code | [Implementation handoff](docs/claude-code-handoff.md) and root `CLAUDE.md` | Reuses the generic protocol; native adapter, settings installer and live dispatch verification are not implemented. |
 | Other CLI agents, IDEs, SDKs, desktop apps | Adapter extension point | No bundled adapters or automatic discovery claimed. Use only APIs/hooks supported by the source product. |
 | Remote/cloud agents | Not connected automatically | No hosted relay, remote authentication or tunnel configuration included. Keep this bridge local. |
 | Browser demo | Included, separate from live data | Simulated data only; no agents or models run. |
